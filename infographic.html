@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>DIC5 資訊圖表：AI SOC Analyst Agent 的技術脈絡與定位</title>
+<style>
+  :root{
+    --ink:#1f2933; --muted:#5f6b7a; --line:#d9dee5; --bg:#f6f7f9; --card:#fff;
+    --path:#1d5fbf; --path-soft:#e6effb; --ml:#2f8f5b; --ml-soft:#e5f4ec;
+    --off:#9aa5b1; --star:#d9822b; --star-soft:#fcf0e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",system-ui,sans-serif;line-height:1.5}
+  .page{width:1400px;margin:24px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:36px 44px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:26px}
+  h1{margin:0;font-size:30px;letter-spacing:.5px}
+  header p{margin:4px 0 0;color:var(--muted);font-size:15px}
+  .tag{font-size:13px;color:var(--muted);text-align:right}
+  h2{font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px}
+  section{margin-bottom:30px}
+
+  /* 1. timeline */
+  .tl{position:relative;padding:8px 0 0}
+  .tl-row{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;position:relative}
+  .tl-row::before{content:"";position:absolute;left:0;right:0;top:50px;height:4px;background:var(--line)}
+  .node{position:relative;text-align:center;font-size:13px}
+  .node .y{font-weight:700;color:var(--muted);font-size:12px;height:20px}
+  .node .dot{width:20px;height:20px;border-radius:50%;margin:20px auto 8px;background:#fff;border:4px solid var(--off);position:relative;z-index:1}
+  .node .t{font-weight:700;font-size:14px}
+  .node .d{color:var(--muted);font-size:12px}
+  .node.on .dot{border-color:var(--path);background:var(--path)}
+  .node.on .t{color:var(--path)}
+  .node.star .dot{width:30px;height:30px;margin-top:15px;border-color:var(--star);background:var(--star)}
+  .node.star .t{color:var(--star)}
+  .node.fut .dot{border-style:dashed;border-color:var(--star)}
+  .legend{display:flex;gap:22px;font-size:13px;color:var(--muted);margin-top:12px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+  /* 2. family */
+  .family{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .fam{border:1px solid var(--line);border-radius:10px;padding:12px 10px;font-size:13px;background:#fff}
+  .fam b{display:block;font-size:15px;margin-bottom:4px}
+  .fam .ex{color:var(--muted);min-height:38px}
+  .meter{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+  .meter span{display:block;height:100%;background:var(--off)}
+  .fam .lv{font-size:12px;margin-top:4px;color:var(--muted)}
+  .fam.hi{border:2px solid var(--path);background:var(--path-soft)}
+  .fam.hi .meter span{background:var(--path)}
+  .fam.ml{border:2px solid var(--ml);background:var(--ml-soft)}
+  .fam.ml .meter span{background:var(--ml)}
+  .layer{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .layer div{border-radius:10px;padding:12px 16px;font-size:14px}
+  .layer .det{background:#eef0f3}
+  .layer .tri{background:var(--star-soft);border:1px solid #f1c79a}
+
+  /* 3. positioning */
+  .pos{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr 1fr;gap:10px;align-items:stretch}
+  .ph{border-radius:10px;padding:14px;font-size:13px;border:1px solid var(--line);position:relative}
+  .ph .when{font-weight:700;font-size:15px}
+  .ph .what{font-weight:700;margin:2px 0 6px}
+  .ph.now{border:2px solid var(--star);background:var(--star-soft)}
+  .ph.fut{border:1px dashed var(--star)}
+  .ph:not(:last-child)::after{content:"▶";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--off);font-size:12px}
+
+  /* 4. pipeline */
+  .pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .st{border-radius:10px;border:1px solid var(--line);padding:12px;font-size:13px}
+  .st .no{font-weight:700;font-size:15px}
+  .st .tech{display:inline-block;margin:6px 4px 0 0;padding:2px 8px;border-radius:20px;font-size:12px;background:var(--path-soft);color:var(--path)}
+  .st .tech.ml{background:var(--ml-soft);color:var(--ml)}
+  .st .tech.new{background:var(--star-soft);color:#a9581a}
+  .principle{margin-top:14px;text-align:center;font-size:16px;font-weight:700;padding:12px;border-radius:10px;background:var(--ink);color:#fff}
+
+  /* 5. table */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:#eef0f3;font-size:13px}
+  td.b{white-space:nowrap;font-weight:700}
+  .two{display:grid;grid-template-columns:1.9fr 1fr;gap:24px}
+  .vs{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px}
+  .vs .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .vs .p{border-radius:8px;padding:10px;background:#f2f4f7}
+  .vs .p b{display:block;font-size:14px}
+  .vs .quote{margin-top:12px;font-weight:700;font-size:14px;border-left:4px solid var(--star);padding-left:10px}
+  footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>從 Deep Learning 到可信賴的 SOC 分級 Agent</h1>
+    <p>DIC5｜脈絡 → 定位 → 潛在技術 → 文獻摘要｜專題：AI SOC Analyst Agent（第 16 組）</p>
+  </div>
+  <div class="tag">AIoT 課程 2026<br>文獻編號接續 DIC3 [1]–[26]</div>
+</header>
+
+<!-- 1 -->
+<section>
+  <h2><span class="n">1</span>脈絡：DL 主線與我選的 Success Path</h2>
+  <div class="tl">
+    <div class="tl-row">
+      <div class="node"><div class="y">1986</div><div class="dot"></div><div class="t">Backprop</div><div class="d">多層網路可訓練</div></div>
+      <div class="node on"><div class="y">1997</div><div class="dot"></div><div class="t">RNN / LSTM</div><div class="d">序列、log</div></div>
+      <div class="node"><div class="y">1998</div><div class="dot"></div><div class="t">CNN</div><div class="d">影像</div></div>
+      <div class="node"><div class="y">2012</div><div class="dot"></div><div class="t">AlexNet + GPU</div><div class="d">DL 爆發</div></div>
+      <div class="node on"><div class="y">2017</div><div class="dot"></div><div class="t">Transformer</div><div class="d">Attention [33]</div></div>
+      <div class="node on"><div class="y">2018–20</div><div class="dot"></div><div class="t">BERT / GPT</div><div class="d">預訓練語言模型</div></div>
+      <div class="node on"><div class="y">2020</div><div class="dot"></div><div class="t">RAG</div><div class="d">檢索外部知識 [35]</div></div>
+      <div class="node on"><div class="y">2023</div><div class="dot"></div><div class="t">LLM Agent</div><div class="d">推理＋工具 [36]</div></div>
+      <div class="node star"><div class="y">2026</div><div class="dot"></div><div class="t">★ 本專題</div><div class="d">混合式分級 Agent</div></div>
+      <div class="node fut"><div class="y">2028</div><div class="dot"></div><div class="t">可信賴 SOC Agent</div><div class="d">有保證、可稽核</div></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--path)"></i>Success path：RNN → Transformer → LLM → RAG → Agent</span>
+      <span><i style="background:var(--star)"></i>本專題＝主線 ＋ 表格 ML（GBDT）分級主力 [28]（見 ② 綠框）</span>
+      <span><i style="background:var(--off)"></i>其他里程碑</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="n">2</span>DL 家族 × 資安：誰適合 SOC 分級？</h2>
+  <div class="family">
+    <div class="fam"><b>CNN</b><div class="ex">惡意程式轉影像分類</div><div class="meter"><span style="width:15%"></span></div><div class="lv">適用性：低</div></div>
+    <div class="fam"><b>GAN</b><div class="ex">對抗樣本、資料增強</div><div class="meter"><span style="width:15%"></span></div><div class="lv">適用性：低</div></div>
+    <div class="fam"><b>RNN / LSTM</b><div class="ex">DeepLog [29]<br>log 異常偵測</div><div class="meter"><span style="width:45%"></span></div><div class="lv">偵測層</div></div>
+    <div class="fam"><b>Autoencoder</b><div class="ex">Kitsune [30]<br>IoT 入侵偵測</div><div class="meter"><span style="width:45%"></span></div><div class="lv">偵測層・AIoT</div></div>
+    <div class="fam"><b>Transformer</b><div class="ex">LogBERT [31]<br>SecureBERT [34]</div><div class="meter"><span style="width:50%"></span></div><div class="lv">log／資安文字</div></div>
+    <div class="fam"><b>GNN</b><div class="ex">ShadeWatcher [32]<br>APT 溯源圖</div><div class="meter"><span style="width:60%"></span></div><div class="lv">未來工作</div></div>
+    <div class="fam hi"><b>LLM + RAG + Agent</b><div class="ex">CORTEX [2]、AIDA [3]<br>TechniqueRAG [6]</div><div class="meter"><span style="width:90%"></span></div><div class="lv">調查・整合・解釋</div></div>
+    <div class="fam ml"><b>GBDT（非 DL）</b><div class="ex">CGR [1]；表格資料樹模型仍勝 DL [28]</div><div class="meter"><span style="width:90%"></span></div><div class="lv">分級機率主力</div></div>
+  </div>
+  <div class="layer">
+    <div class="det"><b>偵測層（DL 已成熟）</b>：DeepLog、Kitsune、LogBERT 回答「哪裡異常」→ 產生大量告警</div>
+    <div class="tri"><b>分級層（本專題）</b>：回答「這個告警是不是真的攻擊、要不要交給人」→ 需要知識、推理、解釋</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="n">3</span>定位：我的研究發展 2017 → 2028</h2>
+  <div class="pos">
+    <div class="ph"><div class="when">2017–2023</div><div class="what">偵測層 DL</div>LSTM、AE、Transformer 找異常<br>→ 告警量爆炸、告警疲勞</div>
+    <div class="ph"><div class="when">2024–2025</div><div class="what">分級層 AI 出現</div>CGR：ML 分級<br>CORTEX／AIDA：LLM Agent<br>→ LLM 漏判 ≥ 40.4%，成本高</div>
+    <div class="ph now"><div class="when">★ 2026 本專題</div><div class="what">混合式分級 Agent</div>GBDT 給機率＋ATT&amp;CK RAG 給知識＋ReAct Agent 蒐證與解釋＋規則決定何時交給人；在 GUIDE／ExCyTIn 上評估</div>
+    <div class="ph fut"><div class="when">2027</div><div class="what">部署與回饋</div>分析師回饋持續校準<br>加入 GNN 處理實體關係</div>
+    <div class="ph fut"><div class="when">2028</div><div class="what">可信賴 SOC Agent</div>多 Agent 分工；不確定性有統計保證；可稽核、抗操弄</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="n">4</span>Proposed Scheme：潛在技術放進哪個模組</h2>
+  <div class="pipe">
+    <div class="st"><div class="no">① 事件輸入</div>GUIDE 100 萬起事件<br>ExCyTIn 完整 log</div>
+    <div class="st"><div class="no">③ Planner</div>蒐證迴圈；是否足夠由規則判斷<br><span class="tech">ReAct [36]</span><span class="tech new">資料≠指令 [40]</span></div>
+    <div class="st"><div class="no">⑤ 分級</div>TP／BP／FP 機率與特徵貢獻<br><span class="tech ml">GBDT [28]</span><span class="tech ml">SHAP [37]</span><span class="tech new">校準 [38]</span></div>
+    <div class="st"><div class="no">⑥ 知識</div>ATT&amp;CK Technique 檢索、規則 R1–R5<br><span class="tech">RAG [35]</span><span class="tech">SecureBERT [34]</span></div>
+    <div class="st"><div class="no">⑦ 融合與升級</div>預測集合 &gt; 1 類、衝突、高風險、證據不足 → 交給人<br><span class="tech new">Conformal [39]</span></div>
+    <div class="st"><div class="no">⑧ 報告</div>證據鏈、ATT&amp;CK 來源、升級原因、分析師回饋<br><span class="tech">LLM 整合</span></div>
+  </div>
+  <div class="principle">ML 負責機率・規則負責約束・LLM 負責整合・人保留最終判斷</div>
+</section>
+
+<!-- 5 -->
+<section class="two">
+  <div>
+    <h2><span class="n">5</span>Article Summary Table（精簡版，完整版見報告 §3）</h2>
+    <table>
+      <tr><th>分支</th><th>文獻</th><th>主要發現</th><th>本專題用法</th></tr>
+      <tr><td class="b">表格 ML</td><td>Grinsztajn 2022 [28]</td><td>中型表格資料樹模型仍優於 DL</td><td>⑤ 選 GBDT</td></tr>
+      <tr><td class="b">RNN</td><td>DeepLog 2017 [29]</td><td>LSTM 學正常 log 序列偵測異常</td><td>偵測層對照</td></tr>
+      <tr><td class="b">AE</td><td>Kitsune 2018 [30]</td><td>低算力 IoT 裝置即時入侵偵測</td><td>AIoT 告警來源</td></tr>
+      <tr><td class="b">Transformer</td><td>LogBERT 2021 [31]</td><td>自監督 log 異常偵測優於 RNN</td><td>偵測層對照</td></tr>
+      <tr><td class="b">GNN</td><td>ShadeWatcher 2022 [32]</td><td>溯源圖 + GNN 輔助 APT 調查</td><td>未來工作</td></tr>
+      <tr><td class="b">Transformer</td><td>SecureBERT 2022 [34]</td><td>資安領域語言模型優於通用模型</td><td>⑥ 選用</td></tr>
+      <tr><td class="b">LLM</td><td>RAG 2020 [35]</td><td>檢索外部知識並可附來源</td><td>⑥ ATT&amp;CK</td></tr>
+      <tr><td class="b">Agent</td><td>ReAct 2023 [36]</td><td>推理與工具呼叫交錯、降低幻覺</td><td>③ Planner</td></tr>
+      <tr><td class="b">XAI</td><td>SHAP 2017 [37]</td><td>Shapley 值統一特徵歸因</td><td>⑤ 解釋</td></tr>
+      <tr><td class="b">可靠性</td><td>Guo 2017 [38]</td><td>深度模型過度自信，校準可改善</td><td>⑦ 校準</td></tr>
+      <tr><td class="b">UQ</td><td>Conformal 2023 [39]</td><td>預測集合有涵蓋率保證</td><td>⑦ 升級依據</td></tr>
+      <tr><td class="b">LLM 安全</td><td>Greshake 2023 [40]</td><td>資料中的指令可操控 LLM 應用</td><td>log 只當資料</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2><span class="n">6</span>Hinton（AI 教父）vs. 黃仁勳</h2>
+    <div class="vs">
+      <div class="row">
+        <div class="p"><b>Geoffrey Hinton</b>AI 教父・2018 Turing Award・2024 Nobel 物理獎<br>演算法<br>Backprop（1986）<br>DBN（2006）<br>AlexNet（2012）<br>2023 年起警告 AI 風險</div>
+        <div class="p"><b>黃仁勳</b>算力<br>GPU＋CUDA<br>讓 AlexNet 與 LLM 訓練成為可能<br>推動 AI 基礎建設</div>
+      </div>
+      <div class="row">
+        <div class="p">→ 本專題：能力之外要<b style="display:inline">可信</b>：升級規則、證據鏈、抗操弄</div>
+        <div class="p">→ 本專題：算力讓 LLM 可用，但<b style="display:inline">成本</b>要控制：GBDT 為主力、E5 成本評估</div>
+      </div>
+      <div class="quote">Hinton 讓 AI 學得會，黃仁勳讓 AI 跑得動；<br>本專題處理下一步：讓 AI 在高風險場景被信任。</div>
+    </div>
+  </div>
+</section>
+
+<footer>[1] CGR／GUIDE　[2] CORTEX　[3] AIDA（Tsegai et al.）　[6] TechniqueRAG　[28]–[40] 詳見 DIC5-proposed-scheme.md References</footer>
+</div>
+</body>
+</html>
