@@ -1,5 +1,6 @@
 # Article Summary Table and Discussion
 
+> 姓名：蘇恩平｜學號：7115056131<br>
 > 專題：AI SOC Analyst Agent（第 16 組）<br>
 > 文獻編號沿用 DIC3（[1]–[26]）與 DIC5（[27]–[40]），因此會跳號；本文引用的書目列於文末 References。<br>
 > [1]–[26] 的資料集與數字沿用 DIC3 已查證的 Article Summary Table。

@@ -1,5 +1,6 @@
 # DIC5：Proposed Scheme with Advanced Core Techniques
 
+> 姓名：蘇恩平｜學號：7115056131<br>
 > 專題：AI SOC Analyst Agent（第 16 組）<br>
 > 延續：DIC3 的 5 Cores、Introduction、Related Work；文獻編號接續 DIC3 的 [1]–[26]，本文引用到的 DIC3 文獻一併列於文末 References<br>
 > 資訊圖表：infographic.png（另附檔）

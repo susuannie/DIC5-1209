@@ -1,5 +1,7 @@
 # DIC5-proposed scheme with advanced core techniques
 
+**姓名：蘇恩平｜學號：7115056131**
+
 AIoT 課程個人作業｜專題：AI SOC Analyst Agent（第 16 組）
 
 ![資訊圖表](infographic.png)
