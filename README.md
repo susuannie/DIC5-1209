@@ -18,8 +18,8 @@ AIoT 課程個人作業｜專題：AI SOC Analyst Agent（第 16 組）
 
 | 檔案 | 說明 |
 |---|---|
-| [DIC5-proposed-scheme.md](DIC5-proposed-scheme.md)／[.pdf](DIC5-proposed-scheme.pdf) | 主報告：DL 脈絡、Success Path、潛在技術、Article Summary Table、期末報告段落 |
-| [DIC5-article-summary-and-discussion.md](DIC5-article-summary-and-discussion.md)／[.pdf](DIC5-article-summary-and-discussion.pdf) | Article Summary Table（21 篇）＋約 2000 字 Discussion |
-| [DIC5-對話紀錄.md](DIC5-對話紀錄.md)／[.pdf](DIC5-對話紀錄.pdf) | 與 AI（Claude）的對話紀錄 |
+| [DIC5-proposed-scheme.md](DIC5-proposed-scheme.md) | 主報告：DL 脈絡、Success Path、潛在技術、Article Summary Table、期末報告段落 |
+| [DIC5-article-summary-and-discussion.md](DIC5-article-summary-and-discussion.md) | Article Summary Table（21 篇）＋約 2000 字 Discussion |
+| [DIC5-對話紀錄.md](DIC5-對話紀錄.md) | 與 AI（Claude）的對話紀錄 |
 | [infographic.png](infographic.png)／[infographic.html](infographic.html) | 資訊圖表 |
 | [overleaf/main.tex](overleaf/main.tex) | Article Summary Table 與 Discussion 的 LaTeX 版（Overleaf 以 XeLaTeX 編譯） |
