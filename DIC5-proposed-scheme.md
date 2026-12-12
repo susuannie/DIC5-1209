@@ -15,7 +15,7 @@
 | 白板 3：Article Summary Table（研究相關） | §3（14 篇） |
 | 繳交 2：Intro／Related work／Proposed scheme，使用文獻摘要表與資訊圖表 | §4（含資訊圖表） |
 | 白板 5：Geoffrey Hinton（AI 教父）vs. 黃仁勳 | §5 |
-| 繳交 1：對話；白板 4：MIT 網課配合 ChatGPT 教案互動 | 另交對話紀錄 |
+| 繳交 1：對話 | [DIC5-對話紀錄.md](DIC5-對話紀錄.md)（使用 Claude） |
 
 ---
 
