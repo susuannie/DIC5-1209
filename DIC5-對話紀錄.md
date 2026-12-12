@@ -72,7 +72,7 @@ The listing shows the real folder is named "DIC-6 …", but I wrote both files i
 
 我已經依老師白板的規範重寫報告，也做好了資訊圖表，兩個檔案都在 DIC-6 資料夾裡。你自己提出的「Agentic RAG + UQ + AIA」框架已經拿掉了。
 
-- [DIC6-proposed-scheme.md](DIC6-proposed-scheme.md)：主報告
+- `DIC6-proposed-scheme.md`：主報告
 - [infographic.html](infographic.html)：資訊圖表，用瀏覽器開啟後截圖就能放進報告。我自己截圖看過，版面正常，整頁一張就放得下。
 
 報告內容依白板的項目排列：
@@ -107,7 +107,7 @@ So "Hitton Jeff" on the whiteboard is **Geoffrey Hinton**, the AI godfather, and
 
 我調整了幾個標示：
 
-- **報告** [DIC6-proposed-scheme.md](DIC6-proposed-scheme.md)：§5 標題改成「Geoffrey Hinton（AI 教父）vs. 黃仁勳」。之前的寫法看起來像兩個人都是 AI 教父，現在只有 Hinton 掛這個稱號。表頭補上 Hinton 的 2018 Turing Award、2024 Nobel 物理獎，以及黃仁勳是 NVIDIA 創辦人。
+- **報告** `DIC6-proposed-scheme.md`：§5 標題改成「Geoffrey Hinton（AI 教父）vs. 黃仁勳」。之前的寫法看起來像兩個人都是 AI 教父，現在只有 Hinton 掛這個稱號。表頭補上 Hinton 的 2018 Turing Award、2024 Nobel 物理獎，以及黃仁勳是 NVIDIA 創辦人。
 - **資訊圖表** [infographic.html](infographic.html)：第 6 區標題也改成「Hinton（AI 教父）vs. 黃仁勳」，Hinton 的卡片加上同樣的稱號和兩個獎項。
 
 這次改完後我沒有重新截圖，不過改動都是短的文字，版面應該不會跑掉。
@@ -131,7 +131,7 @@ I'll start by reading the original 8-column literature table in your DIC3 propos
 
 ### 🤖 Claude　<sub>2026-12-09 10:24</sub>
 
-我把老師的 prompt「give me an article summary table and 2000 words of discussions」用在你的專題上，寫成新檔 [DIC6-article-summary-and-discussion.md](DIC6-article-summary-and-discussion.md)。
+我把老師的 prompt「give me an article summary table and 2000 words of discussions」用在你的專題上，寫成新檔 `DIC6-article-summary-and-discussion.md`。
 
 **Article Summary Table（20 篇）**
 - 欄位沿用你 DIC3 的 8 欄格式（Problem、AI Method、Domain Knowledge、Dataset、Findings、Limitation），另外加一欄「對本專題」。
@@ -282,11 +282,11 @@ DL ─► 生成模型分支
 
 | 白板 | 檔案 | 位置 |
 |---|---|---|
-| 1. 脈絡搞清楚（DL → CNN、RNN …） | [DIC6-proposed-scheme.md](DIC6-proposed-scheme.md) | §1 DL 時間軸、DL 家族 × 資安 |
+| 1. 脈絡搞清楚（DL → CNN、RNN …） | `DIC6-proposed-scheme.md` | §1 DL 時間軸、DL 家族 × 資安 |
 | | [infographic.html](infographic.html) | 第 1、2 區 |
-| 2. 定位自己的研究發展（2026 → 2028） | [DIC6-proposed-scheme.md](DIC6-proposed-scheme.md) | §2 success path、2026 → 2028 定位、潛在技術 |
+| 2. 定位自己的研究發展（2026 → 2028） | `DIC6-proposed-scheme.md` | §2 success path、2026 → 2028 定位、潛在技術 |
 | | [infographic.html](infographic.html) | 第 3、4 區 |
-| 3. Article Summary Table（研究相關） | [DIC6-article-summary-and-discussion.md](DIC6-article-summary-and-discussion.md) | 20 篇的完整表格，加上中文 2000 字 Discussion |
+| 3. Article Summary Table（研究相關） | `DIC6-article-summary-and-discussion.md` | 20 篇的完整表格，加上中文 2000 字 Discussion |
 | | [overleaf/main.tex](overleaf/main.tex) | 同樣的內容，LaTeX 版 |
 
 繳交前還有兩件事：
